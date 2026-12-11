@@ -143,7 +143,7 @@ function injectExtension(tabID, hostname) {
     // Add to Content Script (part of the Isolated World)
     browser.scripting.executeScript({
       target: { tabId: tabID, allFrames: true },
-      args: [ contentScriptSharedSrc ],
+      args: [contentScriptSharedSrc],
       func: setupContentScript,
     });
     // Inject function to load the main content script (part of the Main World)

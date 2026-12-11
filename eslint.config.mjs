@@ -121,7 +121,6 @@ export default [
       '@stylistic/indent': [ 'error', 2 ],
       '@stylistic/quotes': [ 'error', 'single' ],
       '@stylistic/semi': [ 'error', 'always' ],
-      '@stylistic/array-bracket-spacing': [ 'error', 'always' ],
       '@stylistic/brace-style': [ 'warn', '1tbs', { allowSingleLine: true } ],
       '@stylistic/comma-dangle': [ 'error', 'always-multiline' ],
       '@stylistic/keyword-spacing': [ 'warn', { before: true, after: true } ],

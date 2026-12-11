@@ -52,7 +52,7 @@ export function initialise(cssURL, contentScriptSettings = defaultSettings, cach
   // Note: listen for 'transitioncancel', as well as 'transitionend', to
   // ensure the tooltip is hidden when the opacity reaches 0. This is because
   // the 'transitionend' event may not fire with quick/automated movements.
-  const animationEndListeners = [ 'transitionend', 'transitioncancel' ];
+  const animationEndListeners = ['transitionend', 'transitioncancel'];
   animationEndListeners.forEach((eventName) => {
     tooltip.addEventListener(eventName, (event) => {
       // Properly hide the tooltip when the opacity reaches 0 and no animations are running
