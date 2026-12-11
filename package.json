@@ -8,6 +8,9 @@
     "url": "https://github.com/ChristopherBull/Clear-Links.git"
   },
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "build": "make",
     "build:test": "make TEST_HELPERS=1",
