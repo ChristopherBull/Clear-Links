@@ -27,7 +27,7 @@ describe('Manifest File', function() {
   it('should pass if the manifest file has required fields', function() {
     const manifestContent = fs.readFileSync(manifestPath, 'utf8');
     const manifest = JSON.parse(manifestContent);
-    const requiredFields = [ 'name', 'version', 'manifest_version', 'description', 'icons' ];
+    const requiredFields = ['name', 'version', 'manifest_version', 'description', 'icons'];
     const missingFields = requiredFields.filter(field => !(field in manifest));
     assert.equal(missingFields.length, 0, `Missing required fields: ${missingFields.join(', ')}`);
   });

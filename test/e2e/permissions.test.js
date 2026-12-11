@@ -31,8 +31,8 @@ async function runRequestCriticalPermissionsInPage() {
 async function runContainsCriticalPermissionsInPage() {
   const Permissions = await import(chrome.runtime.getURL('permissions.js'));
   return {
-    ok: Permissions.containsCriticalPermissions({ origins: [ 'http://*/*', 'https://*/*' ] }),
-    missingHttp: Permissions.containsCriticalPermissions({ origins: [ 'https://*/*' ] }),
+    ok: Permissions.containsCriticalPermissions({ origins: ['http://*/*', 'https://*/*'] }),
+    missingHttp: Permissions.containsCriticalPermissions({ origins: ['https://*/*'] }),
   };
 }
 
@@ -59,17 +59,17 @@ test.describe('Browser permissions', () => {
   test.skip(({ browserName }) => browserName !== 'chromium', 'Chromium only! Testing with Service Workers or Background Pages (including getting extensionId) in Playwright is not yet possible in non-chromium browsers.');
 
   test('containsCriticalPermissions returns true for critical permissions', async ({ actionPage }) => {
-    const result = await actionPage.evaluate(runContainsCriticalPermissions, { origins: [ 'http://*/*', 'https://*/*' ] });
+    const result = await actionPage.evaluate(runContainsCriticalPermissions, { origins: ['http://*/*', 'https://*/*'] });
     expect(result).toBe(true);
   });
 
   test('containsCriticalPermissions returns false when http permission is missing', async ({ actionPage }) => {
-    const result = await actionPage.evaluate(runContainsCriticalPermissions, { origins: [ 'https://*/*' ] });
+    const result = await actionPage.evaluate(runContainsCriticalPermissions, { origins: ['https://*/*'] });
     expect(result).toBe(false);
   });
 
   test('containsCriticalPermissions returns false when https permission is missing', async ({ actionPage }) => {
-    const result = await actionPage.evaluate(runContainsCriticalPermissions, { origins: [ 'http://*/*' ] });
+    const result = await actionPage.evaluate(runContainsCriticalPermissions, { origins: ['http://*/*'] });
     expect(result).toBe(false);
   });
 
@@ -91,7 +91,7 @@ test.describe('Browser permissions', () => {
   test('requestCriticalPermissions runs in a page context (with stubbed prompt)', async ({ actionPage }) => {
     const result = await actionPage.evaluate(runRequestCriticalPermissionsInPage);
     expect(result.value).toBe(true);
-    expect(result.capturedArgs.origins).toEqual([ 'http://*/', 'https://*/' ]);
+    expect(result.capturedArgs.origins).toEqual(['http://*/', 'https://*/']);
   });
 
   test('containsCriticalPermissions runs end-to-end in page context', async ({ actionPage }) => {

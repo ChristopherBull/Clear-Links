@@ -86,7 +86,7 @@ async function setSyncStorageWithOfflineFallback(data) {
     console.warn('Unable to save to Sync storage, saving to local storage instead: ' + error);
     // Prepare fallback data for merging with existing data in syncOffline settings
     const fallbackData = { syncOffline: {} };
-    for (const [ key, value ] of Object.entries(data)) {
+    for (const [key, value] of Object.entries(data)) {
       fallbackData.syncOffline[`${key}`] = value;
     }
     // Merge fallbackData with existing data in syncOffline
@@ -216,7 +216,7 @@ async function initialize() {
       showActivationTypeOptions(el.value);
     });
   });
-  [ colorBackground, colorBorder, colorGeneralURLText, colorDomainText, colorIcon ].forEach((colourPickerElem) => {
+  [colorBackground, colorBorder, colorGeneralURLText, colorDomainText, colorIcon].forEach((colourPickerElem) => {
     colourPickerElem.addEventListener('change', (event) => {
       try {
         const el = event.target;

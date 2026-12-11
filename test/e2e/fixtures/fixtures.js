@@ -33,7 +33,7 @@ async function getBrowserContextWithExtension(browserName) {
     },
     firefox: {
       headless: true,
-      args: [ '-start-debugger-server', String(RDP_PORT) ],
+      args: ['-start-debugger-server', String(RDP_PORT)],
       firefoxUserPrefs: {
         'devtools.debugger.remote-enabled': true,
         'devtools.debugger.prompt-connection': false,
@@ -87,11 +87,11 @@ export const test = base.test.extend({
 
     // Stop JS and CSS coverage collection
     if (isCoverageAvailable) {
-      const [ jsCoverage, cssCoverage ] = await Promise.all([
+      const [jsCoverage, cssCoverage] = await Promise.all([
         page.coverage.stopJSCoverage(),
         page.coverage.stopCSSCoverage(),
       ]);
-      const coverageList = [ ...jsCoverage, ...cssCoverage ];
+      const coverageList = [...jsCoverage, ...cssCoverage];
       // Handle Playwright's raw coverage reports
       // Skip processing if any tests do not create coverage data
       if (coverageList.length) {
@@ -126,7 +126,7 @@ export const test = base.test.extend({
   // Extension's background page, a.k.a. Service Worker (MV3 replaced background pages with Service Workers)
   backgroundPage: async ({ context }, use) => {
     // Get the service worker
-    let [ background ] = context.serviceWorkers();
+    let [background] = context.serviceWorkers();
     if (!background) {
       background = await context.waitForEvent('serviceworker');
     }

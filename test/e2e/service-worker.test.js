@@ -42,11 +42,11 @@ test.describe('Service worker', () => {
   test('ActionBadge error status is clear when critical permissions are granted', async ({ backgroundCoveragePage }) => {
     const result = await backgroundCoveragePage.evaluate(async () => {
       // eslint-disable-next-line sonarjs/no-clear-text-protocols
-      const criticalPermissions = { origins: [ 'http://*/', 'https://*/' ] };
+      const criticalPermissions = { origins: ['http://*/', 'https://*/'] };
 
       await import(chrome.runtime.getURL('background.js'));
 
-      const [ hasPermissions, badgeText ] = await Promise.all([
+      const [hasPermissions, badgeText] = await Promise.all([
         browser.permissions.contains(criticalPermissions),
         browser.action.getBadgeText({}),
       ]);
@@ -112,7 +112,7 @@ test.describe('Service worker', () => {
       const originalStorageSyncGet = browser.storage.sync.get;
       browser.storage.local.get = () => ({
         activationFilter: 2,
-        domainWhitelist: [ 'allowed.example' ],
+        domainWhitelist: ['allowed.example'],
         domainBlacklist: [],
         OAuthBitLy: { enabled: false, token: '' },
         syncOffline: {},
@@ -157,7 +157,7 @@ test.describe('Service worker', () => {
       const originalStorageSyncGet = browser.storage.sync.get;
       browser.storage.local.get = () => ({
         activationFilter: 2,
-        domainWhitelist: [ 'allowed.example' ],
+        domainWhitelist: ['allowed.example'],
         domainBlacklist: [],
         OAuthBitLy: { enabled: false, token: '' },
         syncOffline: {},
@@ -202,7 +202,7 @@ test.describe('Service worker', () => {
       browser.storage.local.get = () => ({
         activationFilter: 3,
         domainWhitelist: [],
-        domainBlacklist: [ 'deny.example' ],
+        domainBlacklist: ['deny.example'],
         OAuthBitLy: { enabled: false, token: '' },
         syncOffline: {},
       });
@@ -247,7 +247,7 @@ test.describe('Service worker', () => {
       browser.storage.local.get = () => ({
         activationFilter: 3,
         domainWhitelist: [],
-        domainBlacklist: [ 'deny.example' ],
+        domainBlacklist: ['deny.example'],
         OAuthBitLy: { enabled: false, token: '' },
         syncOffline: {},
       });
